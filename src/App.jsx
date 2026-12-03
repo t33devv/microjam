@@ -5,7 +5,7 @@ import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
 import Jams from './pages/Jams'
 import HoF from './pages/HoF'
-import HoC from './pages/HoC'
+import Team from './pages/Team'
 import Voting from './pages/Voting'
 import VotingResults from './pages/VotingResults'
 import NotFound from './pages/NotFound'
@@ -25,7 +25,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/jams" element={<Jams />} />
         <Route path="/hof" element={<HoF />} />
-        <Route path="/hoc" element={<HoC />} />
+        <Route path="/team" element={<Team />} />
         <Route path="/voting" element={<Voting />} />
         <Route path="/voting/results" element={<VotingResults />} />
         <Route path="/discord" element={<DiscordRedirect />} />

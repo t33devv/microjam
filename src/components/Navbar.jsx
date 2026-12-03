@@ -99,13 +99,13 @@ function Navbar() {
                         /
                     </span>
                     <span className="text-primary underline">
-                        <Link to="/more-editions">more</Link>
+                        <Link to="/team">team</Link>
                     </span>
                     <span className="text-muted mx-1 md:mx-[0.5rem]">
                         /
                     </span>
                     <span className="text-primary underline">
-                        <Link to="/hoc">creators</Link>
+                        <Link to="/more-editions">more</Link>
                     </span>
                     <span className="text-muted mx-1 md:mx-[0.5rem]">
                         /
