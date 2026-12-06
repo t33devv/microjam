@@ -16,6 +16,8 @@ import JamVote from './pages/JamVote'
 import JamResults from './pages/JamResults'
 import Sponsors from './pages/Sponsors'
 import MoreEditions from './pages/MoreEditions'
+import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
 
 function App() {
   return (
@@ -35,6 +37,8 @@ function App() {
         <Route path="/jam/:id/results" element={<JamResults />} />
         <Route path="/sponsors" element={<Sponsors />} />
         <Route path="/more-editions" element={<MoreEditions />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
