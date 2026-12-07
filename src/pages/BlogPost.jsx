@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import posts from "../data/blogPosts";
+import PageMeta, { SITE_URL } from "../components/PageMeta";
 
 function formatDate(isoDate) {
   try {
@@ -8,6 +9,7 @@ function formatDate(isoDate) {
       day: "numeric",
       month: "long",
       year: "numeric",
+      timeZone: "UTC",
     });
   } catch {
     return isoDate;
@@ -37,12 +39,29 @@ function BlogPost() {
 
   return (
     <main className="px-4 md:px-0">
-      <title>{post.title} | Micro Jam</title>
-      <meta name="description" content={post.description} />
-      <meta property="og:type" content="article" />
-      <meta property="og:title" content={post.title} />
-      <meta property="og:description" content={post.description} />
+      <PageMeta
+        title={`${post.title} | Micro Jam`}
+        description={post.description}
+        path={`/blog/${post.slug}`}
+        type="article"
+      />
       <meta property="article:published_time" content={post.date} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.description,
+            datePublished: post.date,
+            author: { "@type": "Person", name: post.author },
+            publisher: { "@type": "Organization", name: "Micro Jam", url: SITE_URL },
+            mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+            image: `${SITE_URL}/og-image.png`,
+          }),
+        }}
+      />
 
       <Link
         to="/blog"

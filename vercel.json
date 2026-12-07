@@ -9,7 +9,7 @@
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "dest": "/spa.html"
     }
   ]
 }
