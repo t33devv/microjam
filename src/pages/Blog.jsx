@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import posts from "../data/blogPosts";
+import PageMeta from "../components/PageMeta";
 
 function formatDate(isoDate) {
   try {
@@ -8,6 +9,7 @@ function formatDate(isoDate) {
       day: "numeric",
       month: "long",
       year: "numeric",
+      timeZone: "UTC",
     });
   } catch {
     return isoDate;
@@ -19,10 +21,10 @@ function Blog() {
 
   return (
     <main className="px-4 md:px-0">
-      <title>Blog | Micro Jam</title>
-      <meta
-        name="description"
-        content="The Micro Jam blog — data, updates and notes from the 48-hour biweekly game jam."
+      <PageMeta
+        title="Blog | Micro Jam"
+        description="The Micro Jam blog — data, updates and notes from the 48-hour biweekly game jam."
+        path="/blog"
       />
 
       <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
